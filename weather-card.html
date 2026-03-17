@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>成都市天气预报</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f8f0f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .weather-card {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.3);
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            color: #333;
+        }
+        
+        .city {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .date {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .weather-icon {
+            font-size: 80px;
+            margin: 20px 0;
+        }
+        
+        .temperature {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+            color: #333;
+        }
+        
+        .description {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .detail-item {
+            text-align: center;
+        }
+        
+        .detail-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .forecast {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .forecast-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .forecast-days {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .forecast-day {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.2);
+            margin: 0 5px;
+        }
+        
+        .forecast-date {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .forecast-icon {
+            font-size: 32px;
+            margin: 10px 0;
+        }
+        
+        .forecast-temp {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .forecast-desc {
+            font-size: 12px;
+            color: #555;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-card">
+        <div class="city">成都市</div>
+        <div class="date" id="current-date"></div>
+        <div class="weather-icon">☀️</div>
+        <div class="temperature">22°C</div>
+        <div class="description">晴天</div>
+        <div class="details">
+            <div class="detail-item">
+                <div class="detail-label">湿度</div>
+                <div class="detail-value">65%</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">风速</div>
+                <div class="detail-value">3.2 m/s</div>
+            </div>
+            <div class="detail-item">
+                <div class="detail-label">气压</div>
+                <div class="detail-value">1013 hPa</div>
+            </div>
+        </div>
+        <div class="forecast">
+            <div class="forecast-title">未来两天预报</div>
+            <div class="forecast-days">
+                <div class="forecast-day">
+                    <div class="forecast-date" id="tomorrow-date"></div>
+                    <div class="forecast-icon">⛅</div>
+                    <div class="forecast-temp">24°C</div>
+                    <div class="forecast-desc">多云</div>
+                </div>
+                <div class="forecast-day">
+                    <div class="forecast-date" id="day-after-tomorrow-date"></div>
+                    <div class="forecast-icon">🌧️</div>
+                    <div class="forecast-temp">20°C</div>
+                    <div class="forecast-desc">小雨</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">数据更新时间: 2026-03-12 12:00</div>
+    </div>
+    
+    <script>
+        // 更新当前日期
+        function updateDate() {
+            const now = new Date();
+            const options = {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                weekday: 'long'
+            };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('zh-CN', options);
+            
+            // 更新明天日期
+            const tomorrow = new Date(now);
+            tomorrow.setDate(now.getDate() + 1);
+            document.getElementById('tomorrow-date').textContent = tomorrow.toLocaleDateString('zh-CN', { weekday: 'short', month: 'short', day: 'numeric' });
+            
+            // 更新后天日期
+            const dayAfterTomorrow = new Date(now);
+            dayAfterTomorrow.setDate(now.getDate() + 2);
+            document.getElementById('day-after-tomorrow-date').textContent = dayAfterTomorrow.toLocaleDateString('zh-CN', { weekday: 'short', month: 'short', day: 'numeric' });
+        }
+        
+        updateDate();
+    </script>
+</body>
+</html>
